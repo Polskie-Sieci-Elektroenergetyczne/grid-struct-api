@@ -42,14 +42,14 @@ tags:
   description: Standardowe operacje dotyczące zgłoszeń ZWE
 - name: Operacje Sumy A
   description: Standardowe operacje dotyczące zgłoszeń Sum A
-- name: Operacje dławika kompensacyjnego
-  description: Standardowe operacje dotyczące zgłoszeń  dławika kompensacyjnego
 - name: Operacje MWE
   description: Standardowe operacje dotyczące zgłoszeń MWE
 - name: Operacje danych technologii wytwarzania energii
   description: Operacje zwracające dane technologii wytwarzania energii elektrycznej
 - name: Operacje wspólne strukturalne
   description: Standardowe operacje dotyczące zgłoszeń strukturalnych
+- name: Operacje dławika kompensacyjnego
+  description: Standardowe operacje dotyczące zgłoszeń dławika kompensacyjnego
 - name: Operacje magazynu
   description: Standardowe operacje dotyczące zgłoszeń magazynów
 paths:
@@ -10104,8 +10104,6 @@ components:
           example: 1234.42
           maximum: 9999.99
           minimum: 0.00
-        code:
-          type: string
       required:
       - businessPartner
       - nominalPower
@@ -11919,11 +11917,11 @@ components:
             kolejności/wielkości jak lista kodów generatora)
           items:
             $ref: "#/components/schemas/SynchrMachineRepresentationPointRequest"
-        mweTypeSyMwe:
-          type: boolean
         generatorTypeD:
           type: boolean
         consEligible:
+          type: boolean
+        mweTypeSyMwe:
           type: boolean
       required:
       - generatorRegistrationConnectionPoint
@@ -13693,9 +13691,9 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -13705,9 +13703,9 @@ components:
             IS: Jest
             LACK: Brak
             LACK_OF_INFORMATION: Brak informacji
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
@@ -21007,9 +21005,9 @@ components:
     DictionaryEnum:
       type: object
       properties:
-        code:
-          type: string
         type:
+          type: string
+        code:
           type: string
       required:
       - code
@@ -26359,9 +26357,9 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -26371,9 +26369,9 @@ components:
             IS: Jest
             LACK: Brak
             LACK_OF_INFORMATION: Brak informacji
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
@@ -27754,11 +27752,12 @@ components:
           example: 1
         name:
           type: string
-          description: Identyfikator typu źródła energii pierwotnej
+          description: Nazwa typu źródła energii pierwotnej
           example: Biogaz pozostały
         sourceCategoryCd:
           type: string
-          description: Kod kategorii źródła energii pierwotnej
+          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr, H - Woda,\
+            \ P - Fotowoltaika, T - Cieplne, S - Magazyny, B - Biogaz"
           enum:
           - W
           - H
@@ -27766,7 +27765,7 @@ components:
           - T
           - S
           - B
-          example: T
+          example: B
         dateFrom:
           type: string
           format: date
