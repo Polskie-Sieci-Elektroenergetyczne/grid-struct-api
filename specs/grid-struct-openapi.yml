@@ -33,6 +33,8 @@ tags:
   description: Operacje zwracające dane potrzebne dla definiowania podobszarów
 - name: Operacje danych słownikowych
   description: Operacje zwracające dane wartości słownikowych
+- name: Operacje źródeł energii pierwotnej
+  description: Operacje zwracające dane źródeł energii pierwotnej
 - name: Operacje pola
   description: Standardowe operacje dotyczące zgłoszeń rejestracyjnych i strukturalnych
     pola
@@ -44,6 +46,8 @@ tags:
   description: Standardowe operacje dotyczące zgłoszeń  dławika kompensacyjnego
 - name: Operacje MWE
   description: Standardowe operacje dotyczące zgłoszeń MWE
+- name: Operacje danych technologii wytwarzania energii
+  description: Operacje zwracające dane technologii wytwarzania energii elektrycznej
 - name: Operacje wspólne strukturalne
   description: Standardowe operacje dotyczące zgłoszeń strukturalnych
 - name: Operacje magazynu
@@ -4530,6 +4534,84 @@ paths:
           description: Brak uprawnień do zasobu
           content:
             application/json: {}
+  /grid-struct-api/v1/{entityId}/generation-technology:
+    get:
+      tags:
+      - Operacje danych technologii wytwarzania energii
+      summary: Pobranie dostępnych technologii wytwarzania energii elektrycznej
+      operationId: generation-technology-get-fuel-types
+      parameters:
+      - name: entityId
+        in: path
+        description: |
+          Identyfikator partnera biznesowego wykonującego daną operację. Użytkownik identyfikowany po certyfikacie może mieć uprawnienia do realizowania operacji w imieniu wielu partnerów, podając tutaj partnera biznesowego
+          definiujemy jako jaki partner biznesowy chcemy wykonać daną operację.
+        required: true
+        schema:
+          type: string
+        example: 123456
+      responses:
+        "200":
+          description: Lista technologii wytwarzania energii elektrycznej
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GenerationTechnologyResponseDto"
+        "500":
+          description: Informacje dotyczące komunikatu błędu - błąd serwera
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseErrorResponse"
+        "401":
+          description: Brak uwierzytelnienia
+          content:
+            application/json: {}
+        "403":
+          description: Brak uprawnień do zasobu
+          content:
+            application/json: {}
+  /grid-struct-api/v1/{entityId}/fuel-type:
+    get:
+      tags:
+      - Operacje źródeł energii pierwotnej
+      summary: Pobranie dostępnych źródeł energii pierwotnej
+      operationId: fuel-type-get-fuel-types
+      parameters:
+      - name: entityId
+        in: path
+        description: |
+          Identyfikator partnera biznesowego wykonującego daną operację. Użytkownik identyfikowany po certyfikacie może mieć uprawnienia do realizowania operacji w imieniu wielu partnerów, podając tutaj partnera biznesowego
+          definiujemy jako jaki partner biznesowy chcemy wykonać daną operację.
+        required: true
+        schema:
+          type: string
+        example: 123456
+      responses:
+        "200":
+          description: Lista źródeł energii pierwotnej
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FuelTypeResponseDto"
+        "500":
+          description: Informacje dotyczące komunikatu błędu - błąd serwera
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseErrorResponse"
+        "401":
+          description: Brak uwierzytelnienia
+          content:
+            application/json: {}
+        "403":
+          description: Brak uprawnień do zasobu
+          content:
+            application/json: {}
   /grid-struct-api/v1/{entityId}/facility/{mrid}/{validFromDate}:
     get:
       tags:
@@ -5458,7 +5540,8 @@ components:
           example: T
         autonomousStartAbility:
           type: string
-          description: "Czy posiada zdolność do rozruchu autonomicznego? [T/N]"
+          description: "Czy posiada zdolność do rozruchu autonomicznego? Wymagane\
+            \ dla elektrowni szczytowo-pompowej [T/N]"
           enum:
           - "N"
           - T
@@ -5636,7 +5719,7 @@ components:
           minLength: 8
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateRequestDto"
-          description: Agregat
+          description: "Agregat; Wymagane, gdy napięcie jest niższe niż 110 kV"
         synchrMachineRepresentationPoint:
           $ref: "#/components/schemas/StorageSynchrMachineRepresentationPointRequestDto"
           description: Miejsce odwzorowania generatora
@@ -5656,7 +5739,8 @@ components:
           minLength: 1
         businessPartner:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
-          description: Właściciel
+          description: "Właściciel; Wymagane, gdy napięcie wynosi co najmniej 110\
+            \ kV"
         facility:
           $ref: "#/components/schemas/MridRequestDto"
           description: Identyfikator mRID zakładu wytwarzania energii
@@ -10106,7 +10190,7 @@ components:
         substation:
           $ref: "#/components/schemas/SubstationRequestDto"
           description: Identyfikator MRID stacji
-        type:
+        typeId:
           type: string
           description: Typ transformatora
           enum:
@@ -10120,7 +10204,7 @@ components:
             A: Autotransformator
             T: Transformator
             PF: Przesuwnik fazowy
-        function:
+        functionId:
           type: string
           description: Funkcja transformatora
           enum:
@@ -10146,7 +10230,8 @@ components:
             SB: Sprzęgłowoblokowy
         facility:
           $ref: "#/components/schemas/GeneratorFacilityRequestDto"
-          description: Identyfikator MRID zakładu wytwarzania energii
+          description: Identyfikator MRID zakładu wytwarzania energii; Wymagane dla
+            funkcji Blokowy i Generacja OZE
         powerTransNum:
           type: integer
           format: int32
@@ -10218,14 +10303,14 @@ components:
       - bay1
       - bay2
       - endsNum
-      - function
+      - functionId
       - owningBusinessPartner
       - power
       - powerTransNum
       - substation
       - switchgear1
       - switchgear2
-      - type
+      - typeId
     PowerTransformerElectricLoadCapacityRequest:
       type: object
       description: "Zgłoszenie rejestracji transformatora mocy - obciążalność, żą\
@@ -11267,9 +11352,8 @@ components:
       properties:
         sourceCategoryCd:
           type: string
-          description: |-
-            Kod Kategorii źródła energi pierwotnej: W - Wiatr. H - Woda, P - Fotowoltaika, T- Cieplne (T),
-               S - Magazyny, O - Inne, C - Hybrydy
+          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr, H - Woda,\
+            \ P - Fotowoltaika, T - Cieplne, S - Magazyny, B - Biogaz"
           enum:
           - W
           - H
@@ -11277,12 +11361,13 @@ components:
           - T
           - S
           - B
+          example: T
         generatorCode:
           type: string
-          description: Kod generatora
+          description: Kod generatora; Wymagane dla typu D
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateRequestDto"
-          description: Aggregat generatorów
+          description: "Aggregat generatorów; Wymagane dla typów A, B i C"
     GeneratorRegistrationIdentificationRequestDto:
       type: object
       properties:
@@ -11834,11 +11919,11 @@ components:
             kolejności/wielkości jak lista kodów generatora)
           items:
             $ref: "#/components/schemas/SynchrMachineRepresentationPointRequest"
+        mweTypeSyMwe:
+          type: boolean
         generatorTypeD:
           type: boolean
         consEligible:
-          type: boolean
-        mweTypeSyMwe:
           type: boolean
       required:
       - generatorRegistrationConnectionPoint
@@ -12976,9 +13061,8 @@ components:
       properties:
         sourceCategoryCd:
           type: string
-          description: |-
-            Kod Kategorii źródła energi pierwotnej: W - Wiatr. H - Woda, P - Fotowoltaika, T- Cieplne (T),
-               S - Magazyny, O - Inne, C - Hybrydy
+          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr, H - Woda,\
+            \ P - Fotowoltaika, T - Cieplne, S - Magazyny, B - Biogaz"
           enum:
           - W
           - H
@@ -12986,12 +13070,13 @@ components:
           - T
           - S
           - B
+          example: T
         generatorCode:
           type: string
-          description: Kod generatora
+          description: Kod generatora; Wymagane dla typu D i MWE modelowanego indywidualnie
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateRequestDto"
-          description: Aggregat generatorów
+          description: "Aggregat generatorów; Wymagane dla typów A, B i C"
     GeneratorChangeIdentificationRequestDto:
       type: object
       properties:
@@ -13608,9 +13693,9 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
@@ -13620,9 +13705,9 @@ components:
             IS: Jest
             LACK: Brak
             LACK_OF_INFORMATION: Brak informacji
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -13687,14 +13772,14 @@ components:
           type: string
           description: "Ośrodek, z którego możliwe jest zdalne sterowanie"
           enum:
-          - IS
-          - LACK
-          - LACK_OF_INFORMATION
+          - MANUFACTURER
+          - ODM
+          - OSD
           example: LACK_OF_INFORMATION
           x-enumDescriptions:
-            IS: Jest
-            LACK: Brak
-            LACK_OF_INFORMATION: Brak informacji
+            OSD: OSD
+            ODM: ODM
+            MANUFACTURER: Wytwórca
         qatNight:
           type: string
           description: Funkcja "Q at night"
@@ -16053,46 +16138,46 @@ components:
             $ref: "#/components/schemas/ConnectionPointDeviceOverfrequencyConnectionPointSafeguardFGen"
         underfrequencyGenerator:
           type: array
-          description: Podczęstotliwościowe zabeczpieczenia generatora
+          description: Podczęstotliwościowe zabezpieczenia generatora
           items:
             $ref: "#/components/schemas/GenElementUnderfrequencyGeneratorSafeguardFGen"
         overfrequencyGenerator:
           type: array
-          description: Nadczęstotliwościowe zabeczpieczenia generatora
+          description: Nadczęstotliwościowe zabezpieczenia generatora
           items:
             $ref: "#/components/schemas/GenElementOverfrequencyGeneratorSafeguardFGen"
         underfrequencyInverter:
           type: array
-          description: Podczęstotliwościowe zabeczpieczenia inwertera
+          description: Podczęstotliwościowe zabezpieczenia inwertera
           items:
             $ref: "#/components/schemas/GenElementUnderfrequencyInverterSafeguardFGen"
         overfrequencyInverter:
           type: array
-          description: Nadczęstotliwościowe zabeczpieczenia inwertera
+          description: Nadczęstotliwościowe zabezpieczenia inwertera
           items:
             $ref: "#/components/schemas/GenElementOverfrequencyInverterSafeguardFGen"
         underfrequencyWindTurbine:
           type: array
-          description: Podczęstotliwościowe zabeczpieczenia turbiny wiatrowej
+          description: Podczęstotliwościowe zabezpieczenia turbiny wiatrowej
           items:
             $ref: "#/components/schemas/GenElementUnderfrequencyWindTurbineSafeguardFGen"
           maxItems: 1
           minItems: 0
         overfrequencyWindTurbine:
           type: array
-          description: Nadczęstotliwościowe zabeczpieczenia turbiny wiatrowej
+          description: Nadczęstotliwościowe zabezpieczenia turbiny wiatrowej
           items:
             $ref: "#/components/schemas/GenElementOverfrequencyWindTurbineSafeguardFGen"
           maxItems: 1
           minItems: 0
         underfrequencyEsp:
           type: array
-          description: Podczęstotliwościowe zabeczpieczenia ESP
+          description: Podczęstotliwościowe zabezpieczenia ESP
           items:
             $ref: "#/components/schemas/GenConElementUnderfrequencyEspSafeguardFGenUnderfrequencyEspSafeguardFCon"
         overfrequencyEsp:
           type: array
-          description: Nadczęstotliwościowe zabeczpieczenia ESP
+          description: Nadczęstotliwościowe zabezpieczenia ESP
           items:
             $ref: "#/components/schemas/GenConElementOverfrequencyEspSafeguardFGenOverfrequencyEspSafeguardFCon"
         dfDt:
@@ -16122,31 +16207,31 @@ components:
             $ref: "#/components/schemas/ConnectionPointDeviceOvervoltageConnectionPointSafeguardUGen"
         undervoltageGenerator:
           type: array
-          description: "Podnapięciowe zabeczpieczenia generatora, pole w ramach kompatybilnoś\
+          description: "Podnapięciowe zabezpieczenia generatora, pole w ramach kompatybilnoś\
             ci wstecznej przyjmie również underfrequencyGenerator"
           items:
             $ref: "#/components/schemas/GenElementUndervoltageGeneratorSafeguardUGen"
         overvoltageGenerator:
           type: array
-          description: "Nadnapięciowe zabeczpieczenia generatora, pole w ramach kompatybilnoś\
+          description: "Nadnapięciowe zabezpieczenia generatora, pole w ramach kompatybilnoś\
             ci wstecznej przyjmie również overfrequencyGenerator"
           items:
             $ref: "#/components/schemas/GenElementOvervoltageGeneratorSafeguardUGen"
         undervoltageInverter:
           type: array
-          description: "Podnapięciowe zabeczpieczenia inwertera, pole w ramach kompatybilnoś\
+          description: "Podnapięciowe zabezpieczenia inwertera, pole w ramach kompatybilnoś\
             ci wstecznej przyjmie również underfrequencyInverter"
           items:
             $ref: "#/components/schemas/GenElementUndervoltageInverterSafeguardUGen"
         overvoltageInverter:
           type: array
-          description: "Nadnapięciowe zabeczpieczenia inwertera, pole w ramach kompatybilnoś\
+          description: "Nadnapięciowe zabezpieczenia inwertera, pole w ramach kompatybilnoś\
             ci wstecznej przyjmie również overfrequencyInverter"
           items:
             $ref: "#/components/schemas/GenElementOvervoltageInverterSafeguardUGen"
         undervoltageWindTurbine:
           type: array
-          description: "Podnapięciowe zabeczpieczenia turbiny wiatrowej, pole w ramach\
+          description: "Podnapięciowe zabezpieczenia turbiny wiatrowej, pole w ramach\
             \ kompatybilności wstecznej przyjmie również underfrequencyWindTurbine"
           items:
             $ref: "#/components/schemas/GenElementUndervoltageWindTurbineSafeguardUGen"
@@ -16154,7 +16239,7 @@ components:
           minItems: 0
         overvoltageWindTurbine:
           type: array
-          description: "Nadnapięciowe zabeczpieczenia turbiny wiatrowej, pole w ramach\
+          description: "Nadnapięciowe zabezpieczenia turbiny wiatrowej, pole w ramach\
             \ kompatybilności wstecznej przyjmie również overfrequencyWindTurbine"
           items:
             $ref: "#/components/schemas/GenElementOvervoltageWindTurbineSafeguardUGen"
@@ -16162,13 +16247,13 @@ components:
           minItems: 0
         undervoltageEsp:
           type: array
-          description: "Podnapięciowe zabeczpieczenia ESP, pole w ramach kompatybilnoś\
+          description: "Podnapięciowe zabezpieczenia ESP, pole w ramach kompatybilnoś\
             ci wstecznej przyjmie również underfrequencyEsp"
           items:
             $ref: "#/components/schemas/GenConElementUndervoltageEspSafeguardUGenUndervoltageEspSafeguardUCon"
         overvoltageEsp:
           type: array
-          description: "Nadnapięciowe zabeczpieczenia ESP, pole w ramach kompatybilnoś\
+          description: "Nadnapięciowe zabezpieczenia ESP, pole w ramach kompatybilnoś\
             ci wstecznej przyjmie również overfrequencyEsp"
           items:
             $ref: "#/components/schemas/GenConElementOvervoltageEspSafeguardUGenOvervoltageEspSafeguardUCon"
@@ -18962,7 +19047,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -20912,9 +21007,9 @@ components:
     DictionaryEnum:
       type: object
       properties:
-        type:
-          type: string
         code:
+          type: string
+        type:
           type: string
       required:
       - code
@@ -21279,8 +21374,8 @@ components:
           description: Węzeł w którym leży agregat
         sourceCategoryCd:
           type: string
-          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr. H - Woda,\
-            \ P - Fotowoltaika, T- Cieplne (T), S - Magazyny, O - Inne, C - Hybrydy"
+          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr, H - Woda,\
+            \ P - Fotowoltaika, T - Cieplne, S - Magazyny, B - Biogaz"
           enum:
           - W
           - H
@@ -21288,6 +21383,7 @@ components:
           - T
           - S
           - B
+          example: T
         substation:
           $ref: "#/components/schemas/SubstationResponseDto"
           description: "Stacja w której leży agregat, kolumna tymczasowa do czasu\
@@ -23177,7 +23273,7 @@ components:
           example: KLE45S21
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateResponseDto"
-          description: Agregat
+          description: "Agregat; Wymagane, gdy napięcie jest niższe niż 110 kV"
         synchrMachineRepresentationPoint:
           $ref: "#/components/schemas/StorageSynchrMachineRepresentationPointResponseDto"
           description: Miejsce odwzorowania generatora
@@ -23197,7 +23293,8 @@ components:
           minLength: 1
         businessPartner:
           $ref: "#/components/schemas/BusinessPartnerResponseDto"
-          description: Właściciel
+          description: "Właściciel; Wymagane, gdy napięcie wynosi co najmniej 110\
+            \ kV"
         facility:
           $ref: "#/components/schemas/MridRequestDto"
           description: Identyfikator mRID zakładu wytwarzania energii
@@ -23932,7 +24029,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -24010,7 +24117,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -24090,7 +24207,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -24251,7 +24378,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -24566,7 +24703,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -24616,6 +24763,14 @@ components:
         owner:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Właściciel
+        code:
+          type: string
+          description: Kod linii wyprowadzenia mocy - generowany automatycznie przez
+            inną aplikację
+        name:
+          type: string
+          description: Nazwa linii wyprowadzenia mocy - generowany automatycznie przez
+            inną aplikację
       required:
       - bay1
       - owner
@@ -24660,6 +24815,14 @@ components:
         owner2:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Właściciel 2
+        name:
+          type: string
+          description: Kod linii elektroenergetycznej - generowany automatycznie w
+            innym systemie
+        code:
+          type: string
+          description: Nazwa linii elektroenergetycznej - generowana automatycznie
+            w innym systemie
     PowerLinesChangeResponse:
       type: object
       properties:
@@ -24694,7 +24857,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -24983,7 +25156,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Current Status
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -24994,7 +25177,7 @@ components:
           - CORRECTION
           - DRAFT
           - ERROR
-          example: DRAFT
+          example: PENDING
         generatorChangeDates:
           $ref: "#/components/schemas/GeneratorChangeDatesResponseDto"
         businessPartner:
@@ -25348,7 +25531,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -25670,9 +25863,8 @@ components:
           description: Unikatowe mrid powiązanego zgłoszenia
         sourceCategoryCd:
           type: string
-          description: |-
-            Kod Kategorii źródła energi pierwotnej: W - Wiatr. H - Woda, P - Fotowoltaika, T- Cieplne (T),
-               S - Magazyny, O - Inne, C - Hybrydy
+          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr, H - Woda,\
+            \ P - Fotowoltaika, T - Cieplne, S - Magazyny, B - Biogaz"
           enum:
           - W
           - H
@@ -25680,6 +25872,7 @@ components:
           - T
           - S
           - B
+          example: T
         generatorCode:
           type: string
           description: Kod generatora
@@ -26166,9 +26359,9 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
@@ -26178,9 +26371,9 @@ components:
             IS: Jest
             LACK: Brak
             LACK_OF_INFORMATION: Brak informacji
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -26245,14 +26438,14 @@ components:
           type: string
           description: "Ośrodek, z którego możliwe jest zdalne sterowanie"
           enum:
-          - IS
-          - LACK
-          - LACK_OF_INFORMATION
+          - MANUFACTURER
+          - ODM
+          - OSD
           example: LACK_OF_INFORMATION
           x-enumDescriptions:
-            IS: Jest
-            LACK: Brak
-            LACK_OF_INFORMATION: Brak informacji
+            OSD: OSD
+            ODM: ODM
+            MANUFACTURER: Wytwórca
         qatNight:
           type: string
           description: Funkcja "Q at night"
@@ -26570,9 +26763,8 @@ components:
           description: Nr kolejny źródła energii pierwotnej
         sourceCategoryCd:
           type: string
-          description: |-
-            Kod Kategorii źródła energi pierwotnej: W - Wiatr. H - Woda, P - Fotowoltaika, T- Cieplne (T),
-               S - Magazyny, O - Inne, C - Hybrydy
+          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr, H - Woda,\
+            \ P - Fotowoltaika, T - Cieplne, S - Magazyny, B - Biogaz"
           enum:
           - W
           - H
@@ -26580,7 +26772,7 @@ components:
           - T
           - S
           - B
-          example: C
+          example: T
         pInstGross:
           type: number
           description: Moc zainstalowana brutto
@@ -26868,9 +27060,8 @@ components:
           example: _00000000-aaaa-bbbb-cccc-000000000003
         sourceCategoryCd:
           type: string
-          description: |-
-            Kod Kategorii źródła energi pierwotnej: W - Wiatr. H - Woda, P - Fotowoltaika, T- Cieplne (T),
-               S - Magazyny, O - Inne, C - Hybrydy
+          description: "Kod Kategorii źródła energi pierwotnej: W - Wiatr, H - Woda,\
+            \ P - Fotowoltaika, T - Cieplne, S - Magazyny, B - Biogaz"
           enum:
           - W
           - H
@@ -26878,6 +27069,7 @@ components:
           - T
           - S
           - B
+          example: T
         dischargePInst:
           type: number
           description: Moc zainstalowana rozładowania
@@ -27552,6 +27744,39 @@ components:
       - passivePowerRegulations
       - staticCharacteristicQfu
       - voltageRegulations
+    FuelTypeResponseDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identyfikator typu źródła energii pierwotnej
+          example: 1
+        name:
+          type: string
+          description: Identyfikator typu źródła energii pierwotnej
+          example: Biogaz pozostały
+        sourceCategoryCd:
+          type: string
+          description: Kod kategorii źródła energii pierwotnej
+          enum:
+          - W
+          - H
+          - P
+          - T
+          - S
+          - B
+          example: T
+        dateFrom:
+          type: string
+          format: date
+          description: Data od (data obowiązywania kategorii)
+          example: 2023-10-08
+        dateTo:
+          type: string
+          format: date
+          description: Data do (data obowiązywania kategorii)
+          example: 2023-10-08
     FacilityChangeResponse:
       type: object
       description: Zgłoszenie ZWE
@@ -27581,7 +27806,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -27821,7 +28056,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -27975,7 +28220,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
@@ -28095,7 +28350,17 @@ components:
           description: Identyfikator użytkownika który utworzył zgłoszenie
         currentStatus:
           type: string
-          description: Aktualny status zgłoszenia
+          description: |
+            Aktualny status zgłoszenia. Możliwe wartości:
+            - NEW - Nowy: Status nowego zgłoszenia.
+            - PENDING - W akceptacji: Zgłoszenie jest przyjęte i w akceptacji.
+            - REJECTED - Odrzucone: Zgłoszenie zostało odrzucone.
+            - APPROVED - Zatwierdzone: Zgłoszenie zostało przyjęte i zaakceptowane.
+            - APPROVED_CHANGED - Zatwierdzone ze zmianą: Zgłoszenie zostało zaakceptowane, ale podczas akceptacji zostały zmienione parametry.
+            - CORRECTED - Poprawione: Zgłoszenie, które było w korekcie, zostało poprawione przez użytkownika i ponownie wysłane.
+            - CORRECTION - W korekcie: Zgłoszenie wymaga korekty.
+            - DRAFT - Szkic: Zgłoszenie zapisane jako wersja robocza. Status nie obowiązuje w komunikacji B2B.
+            - ERROR - Błąd: Podczas przesyłania zgłoszenia wystąpił błąd.
           enum:
           - NEW
           - PENDING
