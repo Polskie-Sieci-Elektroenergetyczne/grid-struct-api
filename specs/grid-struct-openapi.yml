@@ -3865,45 +3865,6 @@ paths:
           description: Brak uprawnień do zasobu
           content:
             application/json: {}
-  /{entityId}/subarea:
-    get:
-      tags:
-      - Operacje podobszarów
-      summary: Pobranie podobszarów
-      operationId: subarea-get-subareas
-      parameters:
-      - name: entityId
-        in: path
-        description: |
-          Identyfikator partnera biznesowego wykonującego daną operację. Użytkownik identyfikowany po certyfikacie może mieć uprawnienia do realizowania operacji w imieniu wielu partnerów, podając tutaj partnera biznesowego
-          definiujemy jako jaki partner biznesowy chcemy wykonać daną operację.
-        required: true
-        schema:
-          type: string
-        example: 123456
-      responses:
-        "200":
-          description: Zapisywanie zgłoszeń strukturalnych
-          content:
-            '*/*':
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Subarea"
-        "500":
-          description: Informacje dotyczące komunikatu błędu - błąd serwera
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BaseErrorResponse"
-        "401":
-          description: Brak uwierzytelnienia
-          content:
-            application/json: {}
-        "403":
-          description: Brak uprawnień do zasobu
-          content:
-            application/json: {}
   /grid-struct-api/v1/{entityId}/switchgear/{mrid}/{validFromDate}:
     get:
       tags:
@@ -4063,6 +4024,45 @@ paths:
         "404":
           description: Brak elementu o wskazanych parametrach (MRID oraz data obowiązywania
             parametrów)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseErrorResponse"
+        "401":
+          description: Brak uwierzytelnienia
+          content:
+            application/json: {}
+        "403":
+          description: Brak uprawnień do zasobu
+          content:
+            application/json: {}
+  /grid-struct-api/v1/{entityId}/subarea:
+    get:
+      tags:
+      - Operacje podobszarów
+      summary: Pobranie podobszarów
+      operationId: subarea-get-subareas
+      parameters:
+      - name: entityId
+        in: path
+        description: |
+          Identyfikator partnera biznesowego wykonującego daną operację. Użytkownik identyfikowany po certyfikacie może mieć uprawnienia do realizowania operacji w imieniu wielu partnerów, podając tutaj partnera biznesowego
+          definiujemy jako jaki partner biznesowy chcemy wykonać daną operację.
+        required: true
+        schema:
+          type: string
+        example: 123456
+      responses:
+        "200":
+          description: Zapisywanie zgłoszeń strukturalnych
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subarea"
+        "500":
+          description: Informacje dotyczące komunikatu błędu - błąd serwera
           content:
             application/json:
               schema:
@@ -5003,7 +5003,14 @@ components:
         parentUuid:
           type: string
           format: uuid
-          description: PARENT_UUID_DESCRIPTION
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
           example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
       - basicData
@@ -5061,7 +5068,14 @@ components:
         parentUuid:
           type: string
           format: uuid
-          description: PARENT_UUID_DESCRIPTION
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
           example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
       - objectMrid
@@ -5360,7 +5374,6 @@ components:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Dane identyfikacyjne właściciela
       required:
-      - autonomousStartAbility
       - code
       - isEsp
       - name
@@ -5421,6 +5434,8 @@ components:
         mrid:
           type: string
           description: Identyfikator mRID agregatu MWE
+      required:
+      - mrid
     MridRequestDto:
       type: object
       properties:
@@ -5511,12 +5526,6 @@ components:
       type: object
       description: "MEE (magazyn energii): kod generatora - zapytanie"
       properties:
-        generatorCode:
-          type: string
-          description: Kod generatora
-          example: KLE45S21
-          maxLength: 8
-          minLength: 8
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateRequestDto"
           description: Agregat
@@ -5524,7 +5533,7 @@ components:
           $ref: "#/components/schemas/StorageSynchrMachineRepresentationPointRequestDto"
           description: Miejsce odwzorowania generatora
       required:
-      - generatorCode
+      - generatorAggregate
     StorageIdentificationRequest:
       type: object
       description: Dane identyfikacyjne MEE
@@ -5554,7 +5563,6 @@ components:
           type: boolean
           description: Pomocnicza wartość techniczna - czy ZWE jest dostępne na liście
       required:
-      - businessPartner
       - code
       - name
     StorageLocationRequestDto:
@@ -11444,11 +11452,11 @@ components:
             kolejności/wielkości jak lista kodów generatora)
           items:
             $ref: "#/components/schemas/SynchrMachineRepresentationPointRequest"
-        mweTypeSyMwe:
-          type: boolean
         consEligible:
           type: boolean
         generatorTypeD:
+          type: boolean
+        mweTypeSyMwe:
           type: boolean
       required:
       - generatorRegistrationConnectionPoint
@@ -15414,56 +15422,56 @@ components:
       properties:
         underfrequencyConnectionPoint:
           type: array
-          description: Podnapięciowe miejsca przyłączenia
+          description: Podczęstotliwościowe miejsca przyłączenia
           items:
             $ref: "#/components/schemas/ConnectionPointDeviceUnderfrequencyConnectionPointSafeguardFGen"
         overfrequencyConnectionPoint:
           type: array
-          description: Nadnapięciowe miejsca przyłączenia
+          description: Nadczęstotliwościowe miejsca przyłączenia
           items:
             $ref: "#/components/schemas/ConnectionPointDeviceOverfrequencyConnectionPointSafeguardFGen"
         underfrequencyGenerator:
           type: array
-          description: Podnapięciowe zabeczpieczenia generatora
+          description: Podczęstotliwościowe zabeczpieczenia generatora
           items:
             $ref: "#/components/schemas/GenElementUnderfrequencyGeneratorSafeguardFGen"
         overfrequencyGenerator:
           type: array
-          description: Nadnapięciowe zabeczpieczenia generatora
+          description: Nadczęstotliwościowe zabeczpieczenia generatora
           items:
             $ref: "#/components/schemas/GenElementOverfrequencyGeneratorSafeguardFGen"
         underfrequencyInverter:
           type: array
-          description: Podnapięciowe zabeczpieczenia inwertera
+          description: Podczęstotliwościowe zabeczpieczenia inwertera
           items:
             $ref: "#/components/schemas/GenElementUnderfrequencyInverterSafeguardFGen"
         overfrequencyInverter:
           type: array
-          description: Nadnapięciowe zabeczpieczenia inwertera
+          description: Nadczęstotliwościowe zabeczpieczenia inwertera
           items:
             $ref: "#/components/schemas/GenElementOverfrequencyInverterSafeguardFGen"
         underfrequencyWindTurbine:
           type: array
-          description: Podnapięciowe zabeczpieczenia turbiny wiatrowej
+          description: Podczęstotliwościowe zabeczpieczenia turbiny wiatrowej
           items:
             $ref: "#/components/schemas/GenElementUnderfrequencyWindTurbineSafeguardFGen"
           maxItems: 1
           minItems: 0
         overfrequencyWindTurbine:
           type: array
-          description: Nadnapięciowe zabeczpieczenia turbiny wiatrowej
+          description: Nadczęstotliwościowe zabeczpieczenia turbiny wiatrowej
           items:
             $ref: "#/components/schemas/GenElementOverfrequencyWindTurbineSafeguardFGen"
           maxItems: 1
           minItems: 0
         underfrequencyEsp:
           type: array
-          description: Podnapięciowe zabeczpieczenia ESP
+          description: Podczęstotliwościowe zabeczpieczenia ESP
           items:
             $ref: "#/components/schemas/GenConElementUnderfrequencyEspSafeguardFGenUnderfrequencyEspSafeguardFCon"
         overfrequencyEsp:
           type: array
-          description: Nadnapięciowe zabeczpieczenia ESP
+          description: Nadczęstotliwościowe zabeczpieczenia ESP
           items:
             $ref: "#/components/schemas/GenConElementOverfrequencyEspSafeguardFGenOverfrequencyEspSafeguardFCon"
         dfDt:
@@ -17874,18 +17882,6 @@ components:
       required:
       - objectMrid
       - validFromDate
-    Subarea:
-      type: object
-      description: Obiekt opisujący podobszar
-      properties:
-        code:
-          type: string
-          description: Kod podobszaru
-          example: XX
-        name:
-          type: string
-          description: Nazwa podobszaru
-          example: Podobszar testowy
     BusinessPartnerResponseDto:
       type: object
       properties:
@@ -17945,7 +17941,14 @@ components:
         parentUuid:
           type: string
           format: uuid
-          description: PARENT_UUID_DESCRIPTION
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
           example: _11111111-aaaa-bbbb-cccc-000000000001
     SwitchgearRegistrationParamsResponse:
       type: object
@@ -18100,6 +18103,18 @@ components:
           - DRAFT
           - ERROR
           example: PENDING
+    Subarea:
+      type: object
+      description: Obiekt opisujący podobszar
+      properties:
+        code:
+          type: string
+          description: Kod podobszaru
+          example: XX
+        name:
+          type: string
+          description: Nazwa podobszaru
+          example: Podobszar testowy
     AbilityConfirmations:
       allOf:
       - $ref: "#/components/schemas/DictionaryEnum"
@@ -21181,10 +21196,6 @@ components:
           format: int64
           description: Identyfikator punktu przyłączenia
           example: 1
-        generatorCode:
-          type: string
-          description: Kod generatora
-          example: KLE45S21
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateResponseDto"
           description: Agregat
@@ -21217,7 +21228,6 @@ components:
           maxLength: 255
           minLength: 0
       required:
-      - businessPartner
       - code
       - name
     StorageLocationResponseDto:
@@ -25357,6 +25367,7 @@ components:
                 - CORRECTED (Poprawione) – Użytkownik wprowadził wymagane poprawki i ponownie przesłał zgłoszenie.
                 - CORRECTION (W korekcie) – Zgłoszenie wymaga wprowadzenia poprawek przez użytkownika.
                 - ERROR (Błąd) – Podczas przesyłania zgłoszenia wystąpił błąd uniemożliwiający jego prawidłowe przetworzenie.
+                - DRAFT - Zgłoszenie jest w formie wersji roboczej. Status niewykorzystywany w komunikacji B2B.
           enum:
           - NEW
           - PENDING
