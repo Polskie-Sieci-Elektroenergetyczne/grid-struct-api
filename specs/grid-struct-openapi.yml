@@ -31,6 +31,8 @@ tags:
   description: Standardowe operacje dotyczące zgłoszeń baterii kondensatora
 - name: Operacje podobszarów
   description: Operacje zwracające dane potrzebne dla definiowania podobszarów
+- name: Operacje danych słownikowych
+  description: Operacje zwracające dane wartości słownikowych
 - name: Operacje pola
   description: Standardowe operacje dotyczące zgłoszeń rejestracyjnych i strukturalnych
     pola
@@ -108,7 +110,7 @@ paths:
                     valueKv: 15.75
                 defenseReconstruction:
                   isActive: T
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
               diagram: <binary file>
       responses:
         "200":
@@ -171,6 +173,7 @@ paths:
               - data
             example:
               data:
+                objectMrid: _ffffffff-aaaa-bbbb-cccc-000000000001
                 registrationTerms:
                   operationStartDate: 2024-11-01
                   operationEndDate: 2025-10-31
@@ -198,7 +201,7 @@ paths:
                     valueKv: 15.75
                 defenseReconstruction:
                   isActive: T
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
               diagram: <binary file>
       responses:
         "200":
@@ -638,7 +641,7 @@ paths:
                   mfrrdReserveDown: 123.123
                   mfrrdReserveDownForBreakAvailable: "NO"
                 facility:
-                  parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                  parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
                   facilityRegistrationTerms:
                     operationStartDate: 2024-11-01
                     operationEndDate: 2025-10-31
@@ -697,7 +700,7 @@ paths:
                   adoptedDeadbandOver: 50
                   isAutomationBlockedOver: "N"
                   minAdjustableScopeUnder: 12
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
                 regulationModes:
                   passivePowerRegulations: "N"
                   cosfiPowerFactorRegulations: "N"
@@ -1786,7 +1789,7 @@ paths:
                 electricParams:
                   dataPer1Km: T
                   b02: 1234.123
-                  smallestCrossSection: 1234.123
+                  smallestCrossSection: 123
                   allowedCurCarCapSummer: 1234.123
                   length: 1234.123
                   b2: 1234.123
@@ -1822,7 +1825,7 @@ paths:
                     originalFileName: dane.txt
                     createdTs: 2026-10-19T15:02:05.883Z
                     origin: PWDS
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
               passport: <binary file>
       responses:
         "200":
@@ -1913,7 +1916,7 @@ paths:
                 electricParams:
                   dataPer1Km: T
                   b02: 1234.123
-                  smallestCrossSection: 1234.123
+                  smallestCrossSection: 123
                   allowedCurCarCapSummer: 1234.123
                   length: 1234.123
                   b2: 1234.123
@@ -1949,7 +1952,7 @@ paths:
                     originalFileName: dane.txt
                     createdTs: 2026-10-19T15:02:05.883Z
                     origin: PWDS
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
               passport: <binary file>
       responses:
         "200":
@@ -2036,7 +2039,7 @@ paths:
                 electricParams:
                   dataPer1Km: T
                   b02: 1234.123
-                  smallestCrossSection: 1234.123
+                  smallestCrossSection: 123
                   allowedCurCarCapSummer: 1234.123
                   length: 1234.123
                   b2: 1234.123
@@ -2072,7 +2075,7 @@ paths:
                     originalFileName: dane.txt
                     createdTs: 2026-10-19T14:31:46.781Z
                     origin: PWDS
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
               passport: <binary file>
       responses:
         "200":
@@ -2159,7 +2162,7 @@ paths:
                 electricParams:
                   dataPer1Km: T
                   b02: 1234.123
-                  smallestCrossSection: 1234.123
+                  smallestCrossSection: 123
                   allowedCurCarCapSummer: 1234.123
                   length: 1234.123
                   b2: 1234.123
@@ -2195,7 +2198,7 @@ paths:
                     originalFileName: dane.txt
                     createdTs: 2026-10-19T14:31:46.781Z
                     origin: PWDS
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
               passport: <binary file>
       responses:
         "200":
@@ -2602,7 +2605,7 @@ paths:
                   autonomousStartAbility: T
                   maxWorkingTime: 12
                   ownNeedsPowerSourcePower: 1234.123
-                parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
                 generatorChangeSecReserveGeneration:
                   gradient: 123.123
                   secReserveUpAbility: T
@@ -3419,7 +3422,7 @@ paths:
                   hours: 3
                 objectMrid: _11111111-aaaa-bbbb-cccc-000000000001
                 generatorChangeFacilityRegistration:
-                  parentUuid: _11111111-aaaa-bbbb-cccc-000000000001
+                  parentUuid: 11111111-aaaa-bbbb-cccc-000000000001
                   facilityRegistrationTerms:
                     operationStartDate: 2024-11-01
                     operationEndDate: 2025-10-31
@@ -4054,7 +4057,7 @@ paths:
         example: 123456
       responses:
         "200":
-          description: Zapisywanie zgłoszeń strukturalnych
+          description: Lista podobszarów
           content:
             '*/*':
               schema:
@@ -4584,6 +4587,93 @@ paths:
           description: Brak uprawnień do zasobu
           content:
             application/json: {}
+  /grid-struct-api/v1/{entityId}/dictionary:
+    get:
+      tags:
+      - Operacje danych słownikowych
+      summary: Pobranie dostępnych typów wartości słownikowych
+      operationId: dictionary-get-types
+      parameters:
+      - name: entityId
+        in: path
+        description: |
+          Identyfikator partnera biznesowego wykonującego daną operację. Użytkownik identyfikowany po certyfikacie może mieć uprawnienia do realizowania operacji w imieniu wielu partnerów, podając tutaj partnera biznesowego
+          definiujemy jako jaki partner biznesowy chcemy wykonać daną operację.
+        required: true
+        schema:
+          type: string
+        example: 123456
+      responses:
+        "200":
+          description: Lista typów wartości słownikowych
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  type: string
+        "500":
+          description: Informacje dotyczące komunikatu błędu - błąd serwera
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseErrorResponse"
+        "401":
+          description: Brak uwierzytelnienia
+          content:
+            application/json: {}
+        "403":
+          description: Brak uprawnień do zasobu
+          content:
+            application/json: {}
+  /grid-struct-api/v1/{entityId}/dictionary/{type}:
+    get:
+      tags:
+      - Operacje danych słownikowych
+      summary: Pobranie wartości słownikowych dla zadanego typu
+      operationId: dictionary-get-dictionary-entries
+      parameters:
+      - name: type
+        in: path
+        description: Typ wartości słownikowych
+        required: true
+        schema:
+          type: string
+          description: Typ wartości słownikowych
+          example: POWER_TRANSFORMER_FUNCTION
+        example: POWER_TRANSFORMER_FUNCTION
+      - name: entityId
+        in: path
+        description: |
+          Identyfikator partnera biznesowego wykonującego daną operację. Użytkownik identyfikowany po certyfikacie może mieć uprawnienia do realizowania operacji w imieniu wielu partnerów, podając tutaj partnera biznesowego
+          definiujemy jako jaki partner biznesowy chcemy wykonać daną operację.
+        required: true
+        schema:
+          type: string
+        example: 123456
+      responses:
+        "200":
+          description: Lista wartości słownikowych z opisami
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/B2bDictionary"
+        "500":
+          description: Informacje dotyczące komunikatu błędu - błąd serwera
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseErrorResponse"
+        "401":
+          description: Brak uwierzytelnienia
+          content:
+            application/json: {}
+        "403":
+          description: Brak uprawnień do zasobu
+          content:
+            application/json: {}
   /grid-struct-api/v1/{entityId}/coupler/{mrid}/{validFromDate}:
     get:
       tags:
@@ -4653,6 +4743,11 @@ paths:
         required: true
         schema:
           type: string
+      - name: entityId
+        in: path
+        required: true
+        schema:
+          type: string
       responses:
         "200":
           description: Pobranie statusu dla zgłoszenia po uuid zgłoszenia
@@ -4688,6 +4783,11 @@ paths:
       operationId: common-change-get-change-request-status
       parameters:
       - name: restSubmitRequestUuid
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: entityId
         in: path
         required: true
         schema:
@@ -5011,10 +5111,9 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - basicData
-      - defenseReconstruction
       - registrationTerms
     RestSubmitResponse:
       type: object
@@ -5076,7 +5175,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - objectMrid
       - validFromDate
@@ -5151,7 +5250,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         dateFor:
           type: string
           format: date
@@ -5193,7 +5292,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         osdCode:
           type: string
           description: Kod OSD dla którego aktualizowane są sumy A
@@ -5284,7 +5383,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -5309,7 +5408,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -5393,7 +5492,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         facilityRegistrationTerms:
           $ref: "#/components/schemas/FacilityRegistrationTerms"
           description: Zgłoszenie ZWE - istotne terminy
@@ -5860,7 +5959,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - connectionPoints
       - generatorCodes
@@ -6453,7 +6552,6 @@ components:
         methodsReducts:
           type: array
           description: Sposoby redukcji
-          example: {}
           items:
             $ref: "#/components/schemas/StorageMethodsReductsDto"
         flfOblgEquCtrSys:
@@ -6544,8 +6642,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -6584,8 +6682,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -6624,8 +6722,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -6660,8 +6758,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -7875,7 +7973,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - objectMrid
       - validFromDate
@@ -7958,8 +8056,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -7968,17 +8066,26 @@ components:
       - timeDelay
     StorageMethodsReductsDto:
       type: object
+      description: Obiekt zawierający typ sposobu redukcji oraz jego podstawę zdolności
+        technicznych
       properties:
         dictionaryCode:
           type: string
+          description: Sposób redukcji
           enum:
           - CESSATION_OF_ACT_POW_GEN_TO_OSD_NET_DEENERG_PW
           - CESSATION_OF_ACT_POW_GEN_TO_OSD_NET_POW_MAINT_PW
           - CESSATION_OF_ACT_POW_GEN_TO_OSD_NETWORK
           - SMOOTH_RED_OF_ACT_POW_TO_OSD_NETWORK
           - STEPWISE_RED_OF_ACT_POW_TO_OSD_NETWORK
+          example: CESSATION_OF_ACT_POW_GEN_TO_OSD_NET_DEENERG_PW
         technicalAbilities:
           type: string
+          description: Podstawa zdolności technicznych
+          enum:
+          - OSD
+          - MWE
+          - MEE
     StorageMfrrdReserveDto:
       type: object
       properties:
@@ -9334,8 +9441,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -9374,8 +9481,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -9414,8 +9521,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -9450,8 +9557,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -9513,7 +9620,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji filtra - istotne terminy
@@ -9537,7 +9644,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji filtra - istotne terminy
@@ -9615,7 +9722,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -9639,7 +9746,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -9718,7 +9825,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -9743,7 +9850,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -9762,16 +9869,6 @@ components:
       required:
       - objectMrid
       - validFromDate
-    DictionaryRequestDto:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: Identyfikator wartości słownikowej
-          example: 1
-      required:
-      - id
     GeneratorFacilityRequestDto:
       type: object
       properties:
@@ -9791,13 +9888,28 @@ components:
         substation:
           $ref: "#/components/schemas/SubstationRequestDto"
           description: Identyfikator MRID stacji
-        typeId:
-          $ref: "#/components/schemas/DictionaryRequestDto"
+        type:
+          type: string
           description: Typ transformatora
+          enum:
+          - A
+          - PF
+          - T
+          - TD
           example: A
-        functionId:
-          $ref: "#/components/schemas/DictionaryRequestDto"
+        function:
+          type: string
           description: Funkcja transformatora
+          enum:
+          - B
+          - KW
+          - OD
+          - OW
+          - PW
+          - S
+          - SB
+          - SP
+          - TOZE
           example: B
         facility:
           $ref: "#/components/schemas/GeneratorFacilityRequestDto"
@@ -9873,14 +9985,14 @@ components:
       - bay1
       - bay2
       - endsNum
-      - functionId
+      - function
       - owningBusinessPartner
       - power
       - powerTransNum
       - substation
       - switchgear1
       - switchgear2
-      - typeId
+      - type
     PowerTransformerElectricLoadCapacityRequest:
       type: object
       description: "Zgłoszenie rejestracji transformatora mocy - obciążalność, żą\
@@ -10236,7 +10348,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji transformatora mocy - istotne terminy
@@ -10285,7 +10397,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji transformatora mocy - istotne terminy
@@ -10381,7 +10493,7 @@ components:
           type: integer
           format: int32
           description: "Najmniejszy przekrój linii [mm2]"
-          example: 1234.123
+          example: 123
           maximum: 9999
           minimum: 0
         allowedCurCarCapSummer:
@@ -10484,7 +10596,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - basicData
       - electricParams
@@ -10665,7 +10777,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - objectMrid
       - validFromDate
@@ -10745,7 +10857,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - basicData
       - electricParams
@@ -10792,7 +10904,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - objectMrid
       - validFromDate
@@ -11395,7 +11507,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         generatorRegistrationDates:
           $ref: "#/components/schemas/GeneratorRegistrationDatesRequestDto"
           description: Istotne terminy
@@ -11454,11 +11566,11 @@ components:
             kolejności/wielkości jak lista kodów generatora)
           items:
             $ref: "#/components/schemas/SynchrMachineRepresentationPointRequest"
-        consEligible:
+        mweTypeSyMwe:
           type: boolean
         generatorTypeD:
           type: boolean
-        mweTypeSyMwe:
+        consEligible:
           type: boolean
       required:
       - generatorRegistrationConnectionPoint
@@ -11761,7 +11873,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         validFromDate:
           type: string
           format: yyyy-MM-dd
@@ -12993,7 +13105,7 @@ components:
           - HAS_COMPENSATION
           - NO_COMPENSATION
           - NO_COMPENSATION_FOR_CONNECTION_POWER
-          example: 394
+          example: NO_COMPENSATION
         infoRedisp110osp:
           type: string
           description: Informacja o obowiązku wypłaty rekompensaty z tytułu nierynkowego
@@ -13003,7 +13115,7 @@ components:
           - HAS_COMPENSATION
           - NO_COMPENSATION
           - NO_COMPENSATION_FOR_CONNECTION_POWER
-          example: 394
+          example: NO_COMPENSATION
         infoRedispKse:
           type: string
           description: Informacja o obowiązku wypłaty rekompensaty z tytułu nierynkowego
@@ -13014,7 +13126,7 @@ components:
           - NO_COMPENSATION_FOR_CONNECTION_POWER
           - NO_COMPENSATION_FOR_SPECIAL_CONDITIONS
           - NO_COMPENSATION_FOR_SPECIAL_CONDITIONS_AND_CONNECTION_POWER
-          example: 394
+          example: HAS_COMPENSATION
         dcStandard:
           type: integer
           format: int64
@@ -13084,17 +13196,17 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
           - LACK_OF_INFORMATION
           example: LACK
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -14358,8 +14470,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
         dfdtDeviceType:
           type: string
@@ -14405,8 +14517,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
         dfdtDeviceType:
           type: string
@@ -14456,8 +14568,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - frequencyLevel
@@ -14493,8 +14605,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - frequencyLevel
@@ -14530,8 +14642,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -14570,8 +14682,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -14610,8 +14722,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -14650,8 +14762,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -14687,8 +14799,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -14724,8 +14836,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -14761,8 +14873,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -14798,8 +14910,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -16656,8 +16768,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - frequencyLevel
@@ -16693,8 +16805,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - frequencyLevel
@@ -16730,8 +16842,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -16770,8 +16882,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -16810,8 +16922,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - effectOfAction
@@ -16850,8 +16962,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -16887,8 +16999,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -16924,8 +17036,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -16961,8 +17073,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -16998,8 +17110,8 @@ components:
           type: string
           description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
-          - "336"
-          - "337"
+          - ALARM
+          - SHUTDOWN
           example: ALARM
       required:
       - voltageLevel
@@ -17018,7 +17130,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         facilityRegistrationTerms:
           $ref: "#/components/schemas/FacilityRegistrationTerms"
           description: Zgłoszenie ZWE - istotne terminy
@@ -17087,7 +17199,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji sprzęgła - istotne terminy
@@ -17112,7 +17224,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji sprzęgła - istotne terminy
@@ -17182,7 +17294,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji szyny - istotne terminy
@@ -17207,7 +17319,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Zgłoszenie rejestracji szyny - istotne terminy
@@ -17303,7 +17415,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -17838,7 +17950,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne terminy
@@ -17951,7 +18063,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
     SwitchgearRegistrationParamsResponse:
       type: object
       description: "Zgłoszenie rejestracji rozdzielni - parametry, odpowiedź"
@@ -21099,7 +21211,7 @@ components:
             uuid2 - wersja druga zgłoszenia o uuid1,
             uuid3 - wersja trzecia zgłoszenia o uuid1,
             uuidn - wersja n zgłoszenia o uuid1
-          example: _11111111-aaaa-bbbb-cccc-000000000001
+          example: 11111111-aaaa-bbbb-cccc-000000000001
       required:
       - objectMrid
       - validFromDate
@@ -23784,7 +23896,7 @@ components:
           - HAS_COMPENSATION
           - NO_COMPENSATION
           - NO_COMPENSATION_FOR_CONNECTION_POWER
-          example: 394
+          example: NO_COMPENSATION
         infoRedisp110osp:
           type: string
           description: Informacja o obowiązku wypłaty rekompensaty z tytułu nierynkowego
@@ -23794,7 +23906,7 @@ components:
           - HAS_COMPENSATION
           - NO_COMPENSATION
           - NO_COMPENSATION_FOR_CONNECTION_POWER
-          example: 394
+          example: NO_COMPENSATION
         infoRedispKse:
           type: string
           description: Informacja o obowiązku wypłaty rekompensaty z tytułu nierynkowego
@@ -23805,7 +23917,7 @@ components:
           - NO_COMPENSATION_FOR_CONNECTION_POWER
           - NO_COMPENSATION_FOR_SPECIAL_CONDITIONS
           - NO_COMPENSATION_FOR_SPECIAL_CONDITIONS_AND_CONNECTION_POWER
-          example: 394
+          example: HAS_COMPENSATION
         dcStandard:
           type: integer
           format: int64
@@ -23875,17 +23987,17 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
           - LACK_OF_INFORMATION
           example: LACK
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -25256,6 +25368,151 @@ components:
           example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
       - facilityRegistrationTerms
+    B2bDictionary:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identyfikator kodu
+          example: 1
+        dictionaryType:
+          type: string
+          description: Kod typu słownika
+          example: GENERATOR_TYPE
+        code:
+          type: string
+          description: Kod wartości słownika
+          example: ThermalGeneratingUnit
+        description:
+          type: string
+          description: Opis wartości słownika
+          example: Cieplny
+        orderSeq:
+          type: integer
+          format: int64
+          description: Pozycja w liście
+          example: 1
+        enumValue:
+          description: Wartość Enum odpowiadająca danej wartości słownikowej
+          example: SP
+          oneOf:
+          - $ref: "#/components/schemas/AbilityConfirmations"
+          - $ref: "#/components/schemas/AbilityConfirmationsReserve"
+          - $ref: "#/components/schemas/BalancingObjectType"
+          - $ref: "#/components/schemas/BayEqElIntEarthSwitch"
+          - $ref: "#/components/schemas/BayEqElType"
+          - $ref: "#/components/schemas/BayTransDivisors"
+          - $ref: "#/components/schemas/BayType"
+          - $ref: "#/components/schemas/BusbarSectionType"
+          - $ref: "#/components/schemas/CableCoreMatType"
+          - $ref: "#/components/schemas/CableInsMatType"
+          - $ref: "#/components/schemas/CableType"
+          - $ref: "#/components/schemas/CdguMarker"
+          - $ref: "#/components/schemas/CompensatorType"
+          - $ref: "#/components/schemas/CompleteStatus"
+          - $ref: "#/components/schemas/CondCoreMatType"
+          - $ref: "#/components/schemas/CondForRedistribution"
+          - $ref: "#/components/schemas/CondFunction"
+          - $ref: "#/components/schemas/ConductorType"
+          - $ref: "#/components/schemas/ConstructionTypePv"
+          - $ref: "#/components/schemas/ConverterType"
+          - $ref: "#/components/schemas/CoordinationType"
+          - $ref: "#/components/schemas/CouplerType"
+          - $ref: "#/components/schemas/CurCarCapLimCause"
+          - $ref: "#/components/schemas/CurCarCapTempRange"
+          - $ref: "#/components/schemas/CurrentCarryingCapacityType"
+          - $ref: "#/components/schemas/DcStandard"
+          - $ref: "#/components/schemas/DefRegModeIsEnabled"
+          - $ref: "#/components/schemas/Direction"
+          - $ref: "#/components/schemas/Directionality"
+          - $ref: "#/components/schemas/EffectOfAction"
+          - $ref: "#/components/schemas/ElectricParamsType"
+          - $ref: "#/components/schemas/EmPSrcOwnNdsAftExh"
+          - $ref: "#/components/schemas/EnergySourceType"
+          - $ref: "#/components/schemas/EnsSftNoExtPSupply"
+          - $ref: "#/components/schemas/EnsSftNoExtPSupplyMee"
+          - $ref: "#/components/schemas/ExcMaxExtPowerSupply"
+          - $ref: "#/components/schemas/FlfOblgEquCtrSys"
+          - $ref: "#/components/schemas/FlfOblgEquCtrSysSt"
+          - $ref: "#/components/schemas/GeneratorType"
+          - $ref: "#/components/schemas/GridCres"
+          - $ref: "#/components/schemas/LineConstructionType"
+          - $ref: "#/components/schemas/LineSegmentType"
+          - $ref: "#/components/schemas/LineType"
+          - $ref: "#/components/schemas/MaxTempSign"
+          - $ref: "#/components/schemas/Meas1MeteringCat"
+          - $ref: "#/components/schemas/Meas2MeteringCat"
+          - $ref: "#/components/schemas/Meas3MeteringCat"
+          - $ref: "#/components/schemas/MethodsOfReduction"
+          - $ref: "#/components/schemas/MoveParams"
+          - $ref: "#/components/schemas/MpCentFromWhichRemCtrl"
+          - $ref: "#/components/schemas/MpPffRegulation"
+          - $ref: "#/components/schemas/MpRemCtrlFromScadaOsd"
+          - $ref: "#/components/schemas/MpRemCtrlManufOrLocal"
+          - $ref: "#/components/schemas/MweBandDirection"
+          - $ref: "#/components/schemas/ObjectType"
+          - $ref: "#/components/schemas/OpcMarker"
+          - $ref: "#/components/schemas/OperationType"
+          - $ref: "#/components/schemas/PgmControl"
+          - $ref: "#/components/schemas/PgmInfoRedisp"
+          - $ref: "#/components/schemas/PgmInfoRedispKse"
+          - $ref: "#/components/schemas/Phase"
+          - $ref: "#/components/schemas/PhaseChangerPosition"
+          - $ref: "#/components/schemas/PointOfInfluence"
+          - $ref: "#/components/schemas/PointOfInfluenceCp"
+          - $ref: "#/components/schemas/PointOfInfluenceDfdtStorage"
+          - $ref: "#/components/schemas/PointOfInfluenceOze"
+          - $ref: "#/components/schemas/PointOfInfluenceStorage"
+          - $ref: "#/components/schemas/PoleType"
+          - $ref: "#/components/schemas/PowerSourceOwnNeeds"
+          - $ref: "#/components/schemas/PowerTransformerConnections"
+          - $ref: "#/components/schemas/PowerTransformerConstructionType"
+          - $ref: "#/components/schemas/PowerTransformerFunction"
+          - $ref: "#/components/schemas/PowerTransformerPointZero"
+          - $ref: "#/components/schemas/PowerTransformerRegulated"
+          - $ref: "#/components/schemas/PowerTransformerRegulationEnd"
+          - $ref: "#/components/schemas/PowerTransformerRegulationMethod"
+          - $ref: "#/components/schemas/PowerTransformerRegulationType"
+          - $ref: "#/components/schemas/PowerTransformerType"
+          - $ref: "#/components/schemas/PtElectricModel"
+          - $ref: "#/components/schemas/PtEndDesignation"
+          - $ref: "#/components/schemas/PtEndPhase"
+          - $ref: "#/components/schemas/PtUnitType"
+          - $ref: "#/components/schemas/RegStatusRelDsocOwner"
+          - $ref: "#/components/schemas/RegulationTableType"
+          - $ref: "#/components/schemas/SetValue"
+          - $ref: "#/components/schemas/ShuntCapConnections"
+          - $ref: "#/components/schemas/ShuntCapConstructionType"
+          - $ref: "#/components/schemas/ShuntCapRegulationMethod"
+          - $ref: "#/components/schemas/ShuntCompensNeutralPointConnectionType"
+          - $ref: "#/components/schemas/ShuntPassFilterType"
+          - $ref: "#/components/schemas/ShuntReactConstructionType"
+          - $ref: "#/components/schemas/ShuntReactRegulationMethod"
+          - $ref: "#/components/schemas/ShuntReactTapChangerType"
+          - $ref: "#/components/schemas/SmPieChartValueTypesHydr"
+          - $ref: "#/components/schemas/SmPieChartValueTypesSm"
+          - $ref: "#/components/schemas/SmStatorConnArrang"
+          - $ref: "#/components/schemas/StInfoRedisp"
+          - $ref: "#/components/schemas/StInfoRedispKse"
+          - $ref: "#/components/schemas/SubstationType"
+          - $ref: "#/components/schemas/SupplyFuelAggregate"
+          - $ref: "#/components/schemas/SupplyFuelAggregateMee"
+          - $ref: "#/components/schemas/SupplyGenNeedsPwe"
+          - $ref: "#/components/schemas/SwitchType"
+          - $ref: "#/components/schemas/TpcrAction"
+          - $ref: "#/components/schemas/TpcrStatus"
+          - $ref: "#/components/schemas/TrackingSystemPv"
+          - $ref: "#/components/schemas/TypeOfCommand"
+          - $ref: "#/components/schemas/TypeOfDisposition"
+          - $ref: "#/components/schemas/TypeOfPowerRegulator"
+          - $ref: "#/components/schemas/TypeOfSpeedFreqCnt"
+          - $ref: "#/components/schemas/UpdStatusRelDsocOwner"
+          - $ref: "#/components/schemas/VoltageMult"
+          - $ref: "#/components/schemas/VoltageType"
+          - $ref: "#/components/schemas/WindTurbineCategoryType"
+          - $ref: "#/components/schemas/WindingSide"
+          - $ref: "#/components/schemas/YesNo"
     CouplerBasicDataResponse:
       type: object
       properties:
@@ -25617,4 +25874,3 @@ components:
         Mutual TLS (mTLS) authentication using X.509 client certificates.
                 Clients must present a valid certificate signed by the TSO-trusted Certificate Authority
                 when establishing the TLS connection.
-      scheme: mTLS
