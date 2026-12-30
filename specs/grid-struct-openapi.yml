@@ -4847,7 +4847,7 @@ components:
       type: object
       description: Obrona i odbudowa
       properties:
-        isInKseReconstructionPlan:
+        isActive:
           type: string
           description: "Rozdzielnia istotna w planie odbudowy KSE, domyślnie Tak"
           enum:
@@ -4855,7 +4855,7 @@ components:
           - T
           example: T
       required:
-      - isInKseReconstructionPlan
+      - isActive
     FileUploadDto:
       type: object
       properties:
@@ -4903,12 +4903,12 @@ components:
       properties:
         operationStartDate:
           type: string
-          format: date
+          format: yyyy-MM-dd
           description: Data wprowadzenia do eksploatacji
           example: 2024-11-01
         operationEndDate:
           type: string
-          format: date
+          format: yyyy-MM-dd
           description: Data zakończenia eksploatacji
           example: 2025-10-31
       required:
@@ -4928,27 +4928,13 @@ components:
         substation:
           $ref: "#/components/schemas/SubstationRequestDto"
           description: Identyfikator MRID stacji
-          example: _f402adb8-1553-4d4a-946a-20e9b67b0ba8
         voltage:
           $ref: "#/components/schemas/NominalVoltageRequestDto"
           description: Identyfikator MRID napięcia znamionowego rozdzielni
-          example: _a24bbc66-812e-40b0-9076-32ed1d74b6a6
-        code:
-          type: string
-          description: Kod rozdzielni
-          example: NWW55
-          maxLength: 8
-          minLength: 5
-        name:
-          type: string
-          description: Nazwa pełna rozdzielni
-          example: Nowa Wieś Wielka 15 kV
-          maxLength: 65
-          minLength: 1
         owningBusinessPartner:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Partner biznesowy - właściciel
-          example: 19000
+          example: 99999
         businessPartnerCountryId:
           type: string
           description: Identyfikator partnera biznesowego - kod kraju
@@ -4956,45 +4942,37 @@ components:
         odmBusinessPartner:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Partner biznesowy - ODM/TSO
-          example: 19030
+          example: 99999
         osdpBusinessPartner:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Partner biznesowy - Oddział OSDp 1
-          example: 19000
+          example: 99999
         osdpBusinessPartner2:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Partner biznesowy - Oddział OSDp 2
-          example: 10277
+          example: 99999
         osdnBusinessPartner:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Partner biznesowy - OSDn
-          example: 10277
+          example: 99999
         sesaId:
           type: integer
           format: int64
           description: Identyfikator podobszaru KSE
-          example: 15
+          example: 1
         latitude:
           type: string
           description: "Szerokość geograficzna [N] DD F"
-          example: 50.0
+          example: 50.123123
           pattern: "^\\d{1,2}(?:\\.\\d{1,6})?$"
         longitude:
           type: string
           description: "Długość geograficzna [E] DD F"
-          example: 15.0
+          example: 15.123123
           pattern: "^\\d{1,3}(?:\\.\\d{1,6})?$"
         diagramFileUploadInfo:
           $ref: "#/components/schemas/FileUploadDto"
           description: "Plik w systemie MinIO PWDS: Schemat i układ pracy rozdzielni"
-        grid:
-          type: string
-          description: Przyłączony do sieci (kod wartości słownikowej)
-          enum:
-          - OSP
-          - OSD
-          - FOREIGN
-          example: OSD
       required:
       - businessPartnerCountryId
       - latitude
@@ -5024,13 +5002,11 @@ components:
           description: Obrona i odbudowa
         parentUuid:
           type: string
-          description: Identyfikator UUID korekty zgłoszenia
+          format: uuid
+          description: PARENT_UUID_DESCRIPTION
           example: _11111111-aaaa-bbbb-cccc-000000000001
-        isCorrection:
-          type: boolean
       required:
       - basicData
-      - isCorrection
       - registrationTerms
     RestSubmitResponse:
       type: object
@@ -5065,12 +5041,13 @@ components:
       properties:
         objectMrid:
           type: string
-          description: Identyfikator MRID dla obiektu zgłoszenia
+          description: Identyfikator MRID dla obiektu zgłoszenia strukturalnego
           example: _11111111-aaaa-bbbb-cccc-000000000001
         validFromDate:
           type: string
-          format: date
+          format: yyyy-MM-dd
           description: Data od obowiązywania parametrów
+          example: 2020-12-20
         registrationTerms:
           $ref: "#/components/schemas/RegistrationTerms"
           description: Istotne daty
@@ -5082,15 +5059,11 @@ components:
           description: Obrona i odbudowa
         parentUuid:
           type: string
-          description: Identyfikator UUID korekty zgłoszenia
+          format: uuid
+          description: PARENT_UUID_DESCRIPTION
           example: _11111111-aaaa-bbbb-cccc-000000000001
-        isCorrection:
-          type: boolean
       required:
-      - basicData
-      - isCorrection
       - objectMrid
-      - registrationTerms
       - validFromDate
     PowerTransformerEndRequestDto:
       type: object
@@ -5413,6 +5386,9 @@ components:
         facilityRegistrationIdentification:
           $ref: "#/components/schemas/FacilityRegistrationIdentificationRequest"
           description: Zgłoszenie ZWE - dane identyfikacyjne
+      required:
+      - facilityRegistrationIdentification
+      - facilityRegistrationTerms
     FacilityRegistrationTerms:
       type: object
       properties:
@@ -6589,17 +6565,9 @@ components:
           type: string
           description: Miejsce oddziaływania
           enum:
-          - "329"
-          - "334"
-          - "524"
-          - "530"
-          - "335"
-          - "330"
-          - "525"
-          - "531"
-          - "331"
-          - "332"
-          - "333"
+          - BLOCK_SWITCH
+          - GENERATOR_SWITCH
+          - SIGNAL_BOX
           example: SIGNAL_BOX
         effectOfAction:
           type: string
@@ -6637,17 +6605,9 @@ components:
           type: string
           description: Miejsce oddziaływania
           enum:
-          - "329"
-          - "334"
-          - "524"
-          - "530"
-          - "335"
-          - "330"
-          - "525"
-          - "531"
-          - "331"
-          - "332"
-          - "333"
+          - BLOCK_SWITCH
+          - GENERATOR_SWITCH
+          - SIGNAL_BOX
           example: SIGNAL_BOX
         effectOfAction:
           type: string
@@ -7731,9 +7691,9 @@ components:
           example: _11111111-aaaa-bbbb-cccc-000000000001
         validFromDate:
           type: string
-          format: date
-          description: Data od ważności zgłaszanych parametrów
-          example: 2023-10-08
+          format: yyyy-MM-dd
+          description: Data od obowiązywania parametrów
+          example: 2020-12-20
         terms:
           $ref: "#/components/schemas/StorageTerms"
           description: Istotne terminy
@@ -7752,7 +7712,7 @@ components:
           description: Dane lokalizacyjne
         identification:
           $ref: "#/components/schemas/StorageIdentificationRequest"
-          description: Dane identyfikacyjne MWE
+          description: Dane identyfikacyjne MEE
         markers:
           $ref: "#/components/schemas/StorageMarkers"
           description: Znaczniki
@@ -7895,10 +7855,17 @@ components:
           type: string
         parentUuid:
           type: string
-        isCorrection:
-          type: boolean
+          format: uuid
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
+          example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
-      - isCorrection
       - objectMrid
       - validFromDate
     StorageChangeStoppingCondsDto:
@@ -7972,17 +7939,9 @@ components:
           type: string
           description: Miejsce oddziaływania
           enum:
-          - "329"
-          - "334"
-          - "524"
-          - "530"
-          - "335"
-          - "330"
-          - "525"
-          - "531"
-          - "331"
-          - "332"
-          - "333"
+          - BLOCK_SWITCH
+          - GENERATOR_SWITCH
+          - SIGNAL_BOX
           example: SIGNAL_BOX
         effectOfAction:
           type: string
@@ -8029,9 +7988,8 @@ components:
           type: string
           description: Znacznik czy rezerwa jest dostępna do postoju w górę?
           enum:
-          - "YES"
           - "NO"
-          - NOT_APPLICABLE
+          - "YES"
           example: "YES"
         mfrrdReserveDownAbility:
           type: string
@@ -8050,10 +8008,9 @@ components:
           type: string
           description: Znacznik czy rezerwa jest dostępna do postoju w dół?
           enum:
-          - "YES"
           - "NO"
-          - NOT_APPLICABLE
-          example: "YES"
+          - "YES"
+          example: "NO"
     StorageMvmtActivePowerReduction:
       type: object
       properties:
@@ -8125,7 +8082,7 @@ components:
       properties:
         pffRegulation:
           type: string
-          description: "ID wartości słownikowej: Regulacja P=f(f)"
+          description: Regulacja P=f(f)
           enum:
           - LACK
           - LFSM_O
@@ -8217,12 +8174,12 @@ components:
           example: IS
         centFromWhichRemCtrl:
           type: string
-          description: "ID wartości słownikowej (365 - Jest, 366 - Brak , 367 - Brak\
-            \ informacji) Ośrodek, z którego możliwe jest zdalne sterowanie"
+          description: "Ośrodek, z którego możliwe jest zdalne sterowanie"
           enum:
           - MANUFACTURER
           - ODM
           - OSD
+          example: ODM
     StorageSafeguardsF:
       type: object
       properties:
@@ -8265,14 +8222,14 @@ components:
           type: array
           description: Podnapięciowe miejsca przyłączenia
           items:
-            $ref: "#/components/schemas/ConnectionPointDeviceUnderfrequencyConnectionPointSafeguardUGen"
+            $ref: "#/components/schemas/ConnectionPointDeviceUndervoltageConnectionPointSafeguardUGen"
           maxItems: 2147483647
           minItems: 1
         overvoltageConnectionPoint:
           type: array
           description: Nadnapięciowe miejsca przyłączenia
           items:
-            $ref: "#/components/schemas/ConnectionPointDeviceOverfrequencyConnectionPointSafeguardUGen"
+            $ref: "#/components/schemas/ConnectionPointDeviceOvervoltageConnectionPointSafeguardUGen"
           maxItems: 2147483647
           minItems: 1
         undervoltage:
@@ -9398,17 +9355,9 @@ components:
           type: string
           description: Miejsce oddziaływania
           enum:
-          - "329"
-          - "334"
-          - "524"
-          - "530"
-          - "335"
-          - "330"
-          - "525"
-          - "531"
-          - "331"
-          - "332"
-          - "333"
+          - BLOCK_SWITCH
+          - GENERATOR_SWITCH
+          - SIGNAL_BOX
           example: SIGNAL_BOX
         effectOfAction:
           type: string
@@ -9446,17 +9395,9 @@ components:
           type: string
           description: Miejsce oddziaływania
           enum:
-          - "329"
-          - "334"
-          - "524"
-          - "530"
-          - "335"
-          - "330"
-          - "525"
-          - "531"
-          - "331"
-          - "332"
-          - "333"
+          - BLOCK_SWITCH
+          - GENERATOR_SWITCH
+          - SIGNAL_BOX
           example: SIGNAL_BOX
         effectOfAction:
           type: string
@@ -9493,140 +9434,6 @@ components:
           enum:
           - MAIN_SWITCH
           - SIGNAL_BOX
-          example: SIGNAL_BOX
-        effectOfAction:
-          type: string
-          description: Skutek zadziałania
-          enum:
-          - "336"
-          - "337"
-          example: ALARM
-      required:
-      - voltageLevel
-    ConnectionPointDeviceOverfrequencyConnectionPointSafeguardUGen:
-      type: object
-      properties:
-        connectionPointIds:
-          type: array
-          description: Lista przyłączonych punktów przyłączenia
-          items:
-            type: integer
-            format: int64
-          maxItems: 4
-          minItems: 1
-          uniqueItems: true
-        safeguards:
-          type: array
-          description: Progi
-          items:
-            $ref: "#/components/schemas/OverfrequencyConnectionPointSafeguardUGen"
-          maxItems: 4
-          minItems: 1
-      required:
-      - connectionPointIds
-      - safeguards
-    ConnectionPointDeviceUnderfrequencyConnectionPointSafeguardUGen:
-      type: object
-      properties:
-        connectionPointIds:
-          type: array
-          description: Lista przyłączonych punktów przyłączenia
-          items:
-            type: integer
-            format: int64
-          maxItems: 4
-          minItems: 1
-          uniqueItems: true
-        safeguards:
-          type: array
-          description: Progi
-          items:
-            $ref: "#/components/schemas/UnderfrequencyConnectionPointSafeguardUGen"
-          maxItems: 4
-          minItems: 1
-      required:
-      - connectionPointIds
-      - safeguards
-    OverfrequencyConnectionPointSafeguardUGen:
-      type: object
-      properties:
-        threshold:
-          type: integer
-          format: int32
-          description: "Numer progu, jeżeli brakuje jest wyciągnięty z indeksu"
-          example: 1
-        voltageLevel:
-          type: number
-          description: "Poziom napięcia pierwotnego [kV]"
-          example: 9999.999
-          maximum: 9999.999
-          minimum: 0.0
-        timeDelay:
-          type: number
-          description: Zwłoka czasowa
-          example: 12.1
-          maximum: 99.9
-          minimum: 0.0
-        pointOfInfluence:
-          type: string
-          description: Miejsce oddziaływania
-          enum:
-          - "329"
-          - "334"
-          - "524"
-          - "530"
-          - "335"
-          - "330"
-          - "525"
-          - "531"
-          - "331"
-          - "332"
-          - "333"
-          example: SIGNAL_BOX
-        effectOfAction:
-          type: string
-          description: Skutek zadziałania
-          enum:
-          - "336"
-          - "337"
-          example: ALARM
-      required:
-      - voltageLevel
-    UnderfrequencyConnectionPointSafeguardUGen:
-      type: object
-      properties:
-        threshold:
-          type: integer
-          format: int32
-          description: "Numer progu, jeżeli brakuje jest wyciągnięty z indeksu"
-          example: 1
-        voltageLevel:
-          type: number
-          description: "Poziom napięcia pierwotnego [kV]"
-          example: 9999.999
-          maximum: 9999.999
-          minimum: 0.0
-        timeDelay:
-          type: number
-          description: Zwłoka czasowa
-          example: 12.1
-          maximum: 99.9
-          minimum: 0.0
-        pointOfInfluence:
-          type: string
-          description: Miejsce oddziaływania
-          enum:
-          - "329"
-          - "334"
-          - "524"
-          - "530"
-          - "335"
-          - "330"
-          - "525"
-          - "531"
-          - "331"
-          - "332"
-          - "333"
           example: SIGNAL_BOX
         effectOfAction:
           type: string
@@ -10630,14 +10437,6 @@ components:
         owner:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Właściciel
-        grid:
-          type: string
-          description: Przyłączony do sieci (kod wartości słownikowej)
-          enum:
-          - OSP
-          - OSD
-          - FOREIGN
-          example: OSD
       required:
       - bay1
       - owner
@@ -10665,10 +10464,21 @@ components:
           description: Parametry odcinków
         parentUuid:
           type: string
-        isCorrection:
-          type: boolean
+          format: uuid
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
+          example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
-      - isCorrection
+      - basicData
+      - electricParams
+      - registrationTerms
+      - sections
     SectionRequestDto:
       type: object
       description: Parametry odcinka
@@ -10726,6 +10536,7 @@ components:
           - BUNDLE
           - CABLE
           - CONDUCTOR
+          example: CABLE
         conductorWorkType:
           type: string
           description: Typ przewodu roboczego/kabla
@@ -10779,6 +10590,15 @@ components:
           $ref: "#/components/schemas/FileUploadDto"
       required:
       - elements
+    SynchrMachineParams:
+      type: object
+      properties:
+        mrid:
+          type: string
+          description: Mrid generatora
+          example: _ffffffff-aaaa-bbbb-cccc-000000000001
+      required:
+      - mrid
     TransformerParams:
       type: object
       properties:
@@ -10786,21 +10606,13 @@ components:
           $ref: "#/components/schemas/PowerTransformerRequestDto"
           description: Transformator
         synchrMachine1:
-          $ref: "#/components/schemas/SynchrMachineRequestDto"
+          $ref: "#/components/schemas/SynchrMachineParams"
           description: Generator 1
         synchrMachine2:
-          $ref: "#/components/schemas/SynchrMachineRequestDto"
+          $ref: "#/components/schemas/SynchrMachineParams"
           description: Generator 2
       required:
       - powerTransformer
-    SynchrMachineRequestDto:
-      type: object
-      properties:
-        mrid:
-          type: string
-          description: Mrid generatora
-      required:
-      - mrid
     PowerOutputLinesChange:
       type: object
       description: |
@@ -10828,14 +10640,22 @@ components:
           example: _11111111-aaaa-bbbb-cccc-000000000001
         validFromDate:
           type: string
-          format: date
+          format: yyyy-MM-dd
           description: Data od obowiązywania parametrów
+          example: 2020-12-20
         parentUuid:
           type: string
-        isCorrection:
-          type: boolean
+          format: uuid
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
+          example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
-      - isCorrection
       - objectMrid
       - validFromDate
     PowerLinesBasicDataRequest:
@@ -10876,14 +10696,6 @@ components:
         owner2:
           $ref: "#/components/schemas/BusinessPartnerRequestDto"
           description: Właściciel 2
-        grid:
-          type: string
-          description: Przyłączony do sieci (kod wartości słownikowej)
-          enum:
-          - OSP
-          - OSD
-          - FOREIGN
-          example: OSD
       required:
       - bayFinal
       - bayInit
@@ -10913,10 +10725,21 @@ components:
           description: Parametry odcinków
         parentUuid:
           type: string
-        isCorrection:
-          type: boolean
+          format: uuid
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
+          example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
-      - isCorrection
+      - basicData
+      - electricParams
+      - registrationTerms
+      - sections
     PowerLinesChangeRequest:
       type: object
       description: |
@@ -10944,14 +10767,22 @@ components:
           example: _11111111-aaaa-bbbb-cccc-000000000001
         validFromDate:
           type: string
-          format: date
+          format: yyyy-MM-dd
           description: Data od obowiązywania parametrów
+          example: 2020-12-20
         parentUuid:
           type: string
-        isCorrection:
-          type: boolean
+          format: uuid
+          description: |
+            UUID wskazujący który zgłoszenie które chcemy poprawić aktualnie wysyłanym zgłoszeniem - wskazując na parentUuid = <uuid1>
+            informujemy że obecnie wysłane zgłoszenie jest korektą do zgłoszenia o <uuid1>. W przypadku łańcuszka korekt zawsze wskazujemy poprzedni element tj
+            uuid1 -> uuid2 -> uuid3 ... uuidn wskazuje na historię zmian dla uuid1 z różnymi wersjami
+            uuid1 - wersja inicjalna,
+            uuid2 - wersja druga zgłoszenia o uuid1,
+            uuid3 - wersja trzecia zgłoszenia o uuid1,
+            uuidn - wersja n zgłoszenia o uuid1
+          example: _11111111-aaaa-bbbb-cccc-000000000001
       required:
-      - isCorrection
       - objectMrid
       - validFromDate
     FuelTypeRequestDto:
@@ -11542,9 +11373,6 @@ components:
           format: yyyy-MM-dd
           description: Data od ważności zgłaszanych parametrów
           example: 2023-10-08
-        userId:
-          type: string
-          description: Identyfikator użytkownika który utworzył zgłoszenie
         parentUuid:
           type: string
           format: uuid
@@ -11615,11 +11443,11 @@ components:
             kolejności/wielkości jak lista kodów generatora)
           items:
             $ref: "#/components/schemas/SynchrMachineRepresentationPointRequest"
-        mweTypeSyMwe:
+        consEligible:
           type: boolean
         generatorTypeD:
           type: boolean
-        consEligible:
+        mweTypeSyMwe:
           type: boolean
       required:
       - generatorRegistrationConnectionPoint
@@ -12219,6 +12047,9 @@ components:
         code:
           type: string
           description: Kod zgłoszenia
+      required:
+      - objectMrid
+      - validFromDate
     DispMethodsReductsDto:
       type: object
       description: Obiekt zawierający opis typ sposobu redukcji oraz jego podstawę
@@ -13242,17 +13073,17 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
           - LACK_OF_INFORMATION
           example: LACK
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -24027,17 +23858,17 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
           - LACK_OF_INFORMATION
           example: LACK
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
@@ -25513,7 +25344,18 @@ components:
           example: 550e8400-e29b-41d4-a716-446655440000
         restSubmitStatus:
           type: string
-          description: Status przetworzenia zgłoszenia
+          description: |2
+                Status przetworzenia zgłoszenia
+
+                Dostępne wartości:
+                - NEW (Nowy) – Zgłoszenie zostało utworzone i oczekuje na dalsze przetwarzanie.
+                - PENDING (W akceptacji) – Zgłoszenie zostało przyjęte i jest w trakcie procesu akceptacji.
+                - REJECTED (Odrzucone) – Zgłoszenie zostało odrzucone w procesie akceptacji.
+                - APPROVED (Zatwierdzone) – Zgłoszenie zostało zaakceptowane bez zmian.
+                - APPROVED_CHANGED (Zatwierdzone ze zmianą) – Zgłoszenie zostało zaakceptowane, jednak podczas akceptacji zmodyfikowano jego parametry.
+                - CORRECTED (Poprawione) – Użytkownik wprowadził wymagane poprawki i ponownie przesłał zgłoszenie.
+                - CORRECTION (W korekcie) – Zgłoszenie wymaga wprowadzenia poprawek przez użytkownika.
+                - ERROR (Błąd) – Podczas przesyłania zgłoszenia wystąpił błąd uniemożliwiający jego prawidłowe przetworzenie.
           enum:
           - NEW
           - PENDING
