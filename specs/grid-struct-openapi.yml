@@ -5434,8 +5434,6 @@ components:
         mrid:
           type: string
           description: Identyfikator mRID agregatu MWE
-      required:
-      - mrid
     MridRequestDto:
       type: object
       properties:
@@ -5526,14 +5524,18 @@ components:
       type: object
       description: "MEE (magazyn energii): kod generatora - zapytanie"
       properties:
+        generatorCode:
+          type: string
+          description: Kod generatora
+          example: KLE45S21
+          maxLength: 8
+          minLength: 8
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateRequestDto"
           description: Agregat
         synchrMachineRepresentationPoint:
           $ref: "#/components/schemas/StorageSynchrMachineRepresentationPointRequestDto"
           description: Miejsce odwzorowania generatora
-      required:
-      - generatorAggregate
     StorageIdentificationRequest:
       type: object
       description: Dane identyfikacyjne MEE
@@ -6540,7 +6542,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -6580,7 +6582,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -6620,7 +6622,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -6656,7 +6658,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -7954,7 +7956,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -9330,7 +9332,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -9370,7 +9372,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -9410,7 +9412,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -9446,7 +9448,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -13082,17 +13084,17 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
           - LACK_OF_INFORMATION
           example: LACK
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
@@ -14354,7 +14356,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14401,7 +14403,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14452,7 +14454,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14489,7 +14491,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14526,7 +14528,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14566,7 +14568,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14606,7 +14608,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14646,7 +14648,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14683,7 +14685,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14720,7 +14722,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14757,7 +14759,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -14794,7 +14796,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16652,7 +16654,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16689,7 +16691,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16726,7 +16728,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16766,7 +16768,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16806,7 +16808,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16846,7 +16848,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16883,7 +16885,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16920,7 +16922,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16957,7 +16959,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -16994,7 +16996,7 @@ components:
           example: SIGNAL_BOX
         effectOfAction:
           type: string
-          description: Skutek zadziałania
+          description: "Skutek zadziałania: ALARM - Alarm, SHUTDOWN - Wyłączenie"
           enum:
           - "336"
           - "337"
@@ -21196,6 +21198,10 @@ components:
           format: int64
           description: Identyfikator punktu przyłączenia
           example: 1
+        generatorCode:
+          type: string
+          description: Kod generatora
+          example: KLE45S21
         generatorAggregate:
           $ref: "#/components/schemas/GeneratorAggregateResponseDto"
           description: Agregat
@@ -23869,17 +23875,17 @@ components:
           example: 9876.543
           maximum: 9999.999
           minimum: 0.000
-        qmode:
+        umode:
           type: string
-          description: Tryb Q
+          description: Tryb U
           enum:
           - IS
           - LACK
           - LACK_OF_INFORMATION
           example: LACK
-        umode:
+        qmode:
           type: string
-          description: Tryb U
+          description: Tryb Q
           enum:
           - IS
           - LACK
